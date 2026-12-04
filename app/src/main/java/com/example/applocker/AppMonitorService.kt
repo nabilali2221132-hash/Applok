@@ -29,6 +29,7 @@ class AppMonitorService : Service() {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                         putExtra("TARGET_PACKAGE", foregroundApp)
                     }
+                    lastUnlockedPackage = foregroundApp
                     startActivity(lockIntent)
                 } else if (!securityManager.isAppLocked(foregroundApp)) {
                     lastUnlockedPackage = null
