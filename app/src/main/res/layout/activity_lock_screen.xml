@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#090D16">
+
+    <TextView
+        android:id="@+id/tvLockStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="التطبيق مقفل — ارسم النمط أو استخدم البصمة"
+        android:textColor="#F8FAFC"
+        android:textSize="18sp"
+        android:layout_marginBottom="24dp"/>
+
+    <com.example.applocker.ui.PatternLockView
+        android:id="@+id/patternLockView"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginBottom="20dp"/>
+
+    <EditText
+        android:id="@+id/etPinInput"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:hint="أدخل رمز PIN"
+        android:inputType="numberPassword"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#94A3B8"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnVerifyPin"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:text="تأكيد الرمز"
+        android:visibility="gone"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnBiometricAuth"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        android:text="الفتح بالبصمة"
+        android:layout_marginBottom="10dp"/>
+
+    <Button
+        android:id="@+id/btnSwitchMode"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:text="التبديل إلى رمز PIN"/>
+</LinearLayout>
