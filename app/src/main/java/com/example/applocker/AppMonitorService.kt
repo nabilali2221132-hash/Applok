@@ -24,14 +24,19 @@ class AppMonitorService : Service() {
         override fun run() {
             val foregroundApp = getForegroundPackageName()
             if (foregroundApp != null && foregroundApp != packageName) {
-                if (securityManager.isAppLocked(foregroundApp) && foregroundApp != lastUnlockedPackage) {
-                    val lockIntent = Intent(this@AppMonitorService, LockScreenActivity::class.java).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                        putExtra("TARGET_PACKAGE", foregroundApp)
+                if (securityManager.isAppLocked(foregroundApp)) {
+                    if (foregroundApp != lastUnlockedPackage) {
+                        if (securityManager.consumeUnlockedPackage(foregroundApp)) {
+                            lastUnlockedPackage = foregroundApp
+                        } else {
+                            val lockIntent = Intent(this@AppMonitorService, LockScreenActivity::class.java).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                putExtra("TARGET_PACKAGE", foregroundApp)
+                            }
+                            startActivity(lockIntent)
+                        }
                     }
-                    lastUnlockedPackage = foregroundApp
-                    startActivity(lockIntent)
-                } else if (!securityManager.isAppLocked(foregroundApp)) {
+                } else {
                     lastUnlockedPackage = null
                 }
             }
