@@ -1,6 +1,7 @@
 name: Build Android APK
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "main", "master" ]
   pull_request:
@@ -16,12 +17,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Set up Gradle 8.7
-        uses: gradle/actions/setup-gradle@v3
+      - name: Build Debug APK
+        uses: gradle/gradle-build-action@v2
         with:
           gradle-version: '8.7'
-      - name: Build Debug APK
-        run: gradle assembleDebug
+          arguments: assembleDebug
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
