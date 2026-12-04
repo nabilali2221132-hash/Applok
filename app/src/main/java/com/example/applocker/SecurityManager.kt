@@ -38,4 +38,10 @@ class SecurityManager(context: Context) {
     fun markPackageUnlocked(packageName: String) {
         prefs.edit().putString("last_unlocked", packageName).apply()
     }
+
+    fun consumeUnlockedPackage(packageName: String): Boolean {
+        val unlocked = prefs.getString("last_unlocked", null) == packageName
+        if (unlocked) prefs.edit().remove("last_unlocked").apply()
+        return unlocked
+    }
 }
